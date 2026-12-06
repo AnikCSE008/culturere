@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import SearchableSelect from "../Atoms/SearchableSelect";
 import Table from "../Atoms/Table";
 import { countries } from "@/utils/countries";
-import { cultureData, cultureDataType, cultureType } from "@/utils/culture";
+import { cultureData, cultureType } from "@/utils/culture";
 
 type Props = {};
 
@@ -28,13 +28,8 @@ const Home: React.FC<Props> = () => {
     const selectedCulture = cultureData.find(
       (culture) => culture.code === option.value
     );
-    if (selectedCulture) {
-      setCulturesInfo(selectedCulture.culture);
-      setCountryName(option.label);
-    }else{
-      setCulturesInfo([]);
-      setCountryName("");
-    }
+    setCountryName(option.label);
+    setCulturesInfo(selectedCulture?.culture ?? []);
   };
 
   return (
@@ -42,6 +37,11 @@ const Home: React.FC<Props> = () => {
       <div className="p-4">
         <h1 className="text-2xl mb-4 font-bold">Select a Country</h1>
         <SearchableSelect options={options} onSelect={handleSelect} />
+        <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
+          <h2 className="text-lg font-bold text-blue-900">Recommended GenAI prompts</h2>
+          <p className="mt-1 text-sm text-gray-700">Prompt 5 and Prompt 17 are available to complement the framework. Select a target country, review the cultural influences, and use the prompt generator.</p>
+          <a href="#genai-prompts" className="mt-3 inline-block rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">Generate GenAI prompts (5 &amp; 17)</a>
+        </div>
         <div className="mt-6">
           {culturesInfo.length > 0 ? (
             <>
@@ -49,12 +49,12 @@ const Home: React.FC<Props> = () => {
                 Cultural Influences on RE activities for {countryName}
               </h1>
               <Table data={culturesInfo} country={countryName} />
-              <GenAIPrompts key={countryName} targetCountry={countryName} />
             </>
           ) : 
-          "No data found. Please select a country."
+          (countryName ? `No framework data found for ${countryName}.` : "Please select a country.")
           }
         </div>
+        <GenAIPrompts key={countryName} targetCountry={countryName} />
       </div>
     </>
   );
@@ -104,11 +104,12 @@ function GenAIPrompts({ targetCountry }: { targetCountry: string }) {
   }
 
   return (
-    <section aria-labelledby="genai-prompts-heading" className="mt-8 rounded-lg border border-blue-200 bg-white p-4 sm:p-6 shadow-sm">
+    <section id="genai-prompts" aria-labelledby="genai-prompts-heading" className="mt-8 scroll-mt-6 rounded-lg border border-blue-200 bg-white p-4 sm:p-6 shadow-sm">
       <h2 id="genai-prompts-heading" className="text-xl font-bold text-gray-900">Recommended GenAI prompts</h2>
       <p className="mt-2 text-sm leading-relaxed text-gray-700">
         After reviewing the framework results and confidence levels, use one of these prompts to explore additional contextual information. Prompts 5 and 17 performed comparatively well across Australia and Bangladesh in our study; their applicability to other countries and newer models requires further evaluation.
       </p>
+      {!target && <p className="mt-3 text-sm font-medium text-blue-800">Select a target country using the country selector above to enable prompt generation.</p>}
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {([5, 17] as const).map((id) => (
           <button key={id} type="button" aria-pressed={variant === id} onClick={() => { setVariant(id); setFeedback(""); }}
@@ -123,7 +124,7 @@ function GenAIPrompts({ targetCountry }: { targetCountry: string }) {
           <input className={inputClass} value={origin} placeholder="e.g. Bangladesh" onChange={e => { setOrigin(e.target.value); setFeedback(""); }} />
         </label>
         <label className="text-sm font-medium text-gray-700">Target country (from framework selection)
-          <input className={`${inputClass} bg-gray-100`} value={target} readOnly />
+          <input className={`${inputClass} bg-gray-100`} value={target} placeholder="Select a country above" readOnly />
         </label>
         {variant === 17 && <>
           <label className="text-sm font-medium text-gray-700">Years of experience
@@ -137,7 +138,7 @@ function GenAIPrompts({ targetCountry }: { targetCountry: string }) {
       <div className="mt-4">
         <label htmlFor="cultural-prompt-output" className="text-sm font-semibold text-gray-800">Generated prompt</label>
         <textarea id="cultural-prompt-output" readOnly rows={10} value={prompt}
-          placeholder={variant === 5 ? "Enter your country of origin to generate Prompt 5." : "Enter your country of origin, years of experience and previous cultural contexts to generate Prompt 17."}
+          placeholder={!target ? "Select a target country above to generate a prompt." : variant === 5 ? "Enter your country of origin to generate Prompt 5." : "Enter your country of origin, years of experience and previous cultural contexts to generate Prompt 17."}
           className="mt-2 w-full resize-y rounded-md border border-gray-300 bg-gray-50 p-3 text-sm leading-relaxed" />
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" disabled={!ready} onClick={copyPrompt} className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">Copy Prompt {variant}</button>
