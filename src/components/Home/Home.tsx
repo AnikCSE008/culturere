@@ -53,7 +53,7 @@ const Home: React.FC<Props> = () => {
             Cultural Framework
           </button>
           <button type="button" id="prompts-tab" role="tab" aria-selected={activeTab === "prompts"} aria-controls="prompts-panel" tabIndex={activeTab === "prompts" ? 0 : -1} onClick={() => setActiveTab("prompts")} className={`rounded-t-md border-b-2 px-4 py-3 text-sm font-semibold sm:text-base ${activeTab === "prompts" ? "border-blue-600 bg-white text-blue-700" : "border-transparent text-gray-600 hover:bg-gray-200"}`}>
-            Recommended Prompts
+            Recommended GenAI Prompts
           </button>
         </div>
         <div id="framework-panel" role="tabpanel" aria-labelledby="framework-tab" hidden={activeTab !== "framework"}>
@@ -112,8 +112,8 @@ function GenAIPrompts() {
 
   return (
     <section id="genai-prompts" className="rounded-lg border border-gray-200 bg-white p-4 text-gray-900 sm:p-6">
-      <h2 className="text-2xl font-bold">Recommended Prompts</h2>
-      <p className="mt-2 text-sm text-gray-700">After reviewing the framework results, choose the prompt that fits your situation. Copy it, replace the text in square brackets with your own details, and paste it into your preferred GenAI tool.</p>
+      <h2 className="text-2xl font-bold">Recommended GenAI Prompts</h2>
+      <p className="mt-2 text-sm text-gray-700">The following prompts are recommended for use with Generative AI (GenAI) tools, such as ChatGPT, Claude, DeepSeek and Gemini, to complement the cultural framework. Choose the prompt that best suits your situation, replace the placeholders in square brackets with your own details, and submit it to your preferred GenAI tool.</p>
       <div className="mt-4 space-y-4">
         {recommendedPrompts.map(({ id, title, description, template }) => (
           <article key={id} className="rounded-lg border border-gray-200 p-4">
