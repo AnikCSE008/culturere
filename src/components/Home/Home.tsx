@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import SearchableSelect from "../Atoms/SearchableSelect";
 import Table from "../Atoms/Table";
+import GenAIPrompts from "./GenAIPrompts";
 import { countries } from "@/utils/countries";
 import { cultureData, cultureDataType, cultureType } from "@/utils/culture";
 
@@ -49,6 +50,7 @@ const Home: React.FC<Props> = () => {
                 Cultural Influences on RE activities for {countryName}
               </h1>
               <Table data={culturesInfo} country={countryName} />
+              <GenAIPrompts key={countryName} targetCountry={countryName} />
             </>
           ) : 
           "No data found. Please select a country."
